@@ -3,6 +3,9 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+import cors from "cors";
+app.use(cors());
+
 const PORT = process.env.PORT || 5000;
 
 app.get("/", (req, res) => {
