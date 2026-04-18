@@ -1,8 +1,8 @@
 import React from 'react';
 
 const WeatherCard = ({ weatherData }) => {
-  // Placeholder data for UI design if no actual data is passed
-  const data = weatherData.weather || {
+  // Keep fallback values so UI stays stable even if response is partial.
+  const data = weatherData?.weather || {
     city: 'City Name',
     temp: 25,
     humidity: 60,
@@ -11,34 +11,40 @@ const WeatherCard = ({ weatherData }) => {
     feelsLike: 26,
   };
 
-  const suggestion = weatherData.suggestion || "No suggestion available.";
+  const suggestion = weatherData?.suggestion || "No suggestion available.";
 
   return (
-    <div className="bg-gradient-to-r from-cyan-400 to-blue-500 rounded-2xl shadow-lg text-white p-8 text-center max-w-md mx-auto font-sans">
-      <h2 className="text-3xl font-bold mb-2">{data.city}</h2>
-      <div className="flex items-center justify-center mb-4">
-        <p className="text-5xl font-bold mx-4">{Math.round(data.temp)}°C</p>
+    <article className="rounded-3xl border border-white/15 bg-gradient-to-br from-sky-500 via-cyan-500 to-blue-700 p-6 text-white shadow-2xl sm:p-8">
+      <p className="mb-2 text-xs uppercase tracking-[0.2em] text-cyan-100/90">Current Weather</p>
+      <h3 className="text-3xl font-bold">{data.city}</h3>
+
+      <div className="my-5 flex items-end justify-between gap-4">
+        <p className="text-6xl font-extrabold leading-none">{Math.round(data.temp)}°C</p>
+        <p className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium capitalize">
+          {data.condition}
+        </p>
       </div>
-      <p className="capitalize text-xl mb-4">{data.condition}</p>
-      <div className="flex justify-around text-base mb-4">
-        <div>
-          <p>Humidity</p>
-          <p>{data.humidity}%</p>
+
+      <div className="grid grid-cols-3 gap-3 text-center">
+        <div className="rounded-xl bg-white/15 p-3">
+          <p className="text-xs uppercase tracking-wide text-cyan-100/90">Humidity</p>
+          <p className="mt-1 text-lg font-semibold">{data.humidity}%</p>
         </div>
-        <div>
-          <p>Wind Speed</p>
-          <p>{data.wind} m/s</p>
+        <div className="rounded-xl bg-white/15 p-3">
+          <p className="text-xs uppercase tracking-wide text-cyan-100/90">Wind</p>
+          <p className="mt-1 text-lg font-semibold">{data.wind} kph</p>
         </div>
-        <div>
-          <p>Feels Like</p>
-          <p>{Math.round(data.feelsLike)}°C</p>
+        <div className="rounded-xl bg-white/15 p-3">
+          <p className="text-xs uppercase tracking-wide text-cyan-100/90">Feels Like</p>
+          <p className="mt-1 text-lg font-semibold">{Math.round(data.feelsLike)}°C</p>
         </div>
       </div>
-      <div>
-        <h3 className="text-2xl font-bold mb-2">Fashion Suggestion</h3>
-        <p>{suggestion}</p>
+
+      <div className="mt-6 rounded-2xl bg-slate-950/25 p-4">
+        <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-cyan-100">Style Suggestion</p>
+        <p className="text-sm leading-relaxed text-cyan-50 whitespace-pre-line">{suggestion}</p>
       </div>
-    </div>
+    </article>
   );
 };
 
